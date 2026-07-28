@@ -8,6 +8,16 @@ This repository is being built in milestones (see `docs/`).
 
 ## Status
 
+**Milestone 2 – Core domain and business logic — complete**
+
+- `Coordinates` value object (`app/models/coordinates.rb`): holds X/Y, validates
+  presence and numericality via ActiveModel, and computes Euclidean distance to
+  a point at full precision.
+- `CoffeeShop` value object (`app/models/coffee_shop.rb`): name and X/Y location.
+- `FindNearestCoffeeShops` service (`app/services/find_nearest_coffee_shops.rb`):
+  given coordinates, fetches shops from an injected source, sorts by distance,
+  and returns the three closest (or all, if fewer are available).
+
 **Milestone 1 – Project setup — complete**
 
 - Rails 7.1 API-only application (`config.api_only = true`).
@@ -45,8 +55,6 @@ curl http://localhost:3000/health
 
 ## Next milestones
 
-- **Milestone 2** – Core domain: `Coordinates`, `CoffeeShop`,
-  `FindNearestCoffeeShops` service, distance calculation, nearest selection.
 - **Milestone 3** – Remote CSV source, controller/service/source wiring,
   JSON:API responses, request validation, error handling.
 - **Milestone 4** – Edge-case tests, cleanup, documentation, end-to-end
