@@ -8,6 +8,18 @@ This repository is being built in milestones (see `docs/`).
 
 ## Status
 
+**Milestone 3 – Remote data source and API integration — complete**
+
+- `RemoteCsvCoffeeShopSource` (`app/services/remote_csv_coffee_shop_source.rb`):
+  fetches the remote CSV over HTTP, parses it, builds `CoffeeShop` objects, and
+  skips malformed rows. Network, HTTP and whole-document parse failures raise
+  `FetchError`, kept distinct from individual bad rows.
+- `CoffeeShopsController` (`GET /coffee_shops?x=&y=`): validates the coordinates
+  (`400` on bad input), calls the service, and renders a JSON:API response;
+  source failures render a JSON:API error with `502`.
+- Distances are rounded to four decimals only when the response is built.
+- Specs stub HTTP with WebMock (run `bundle install` to add it).
+
 **Milestone 2 – Core domain and business logic — complete**
 
 - `Coordinates` value object (`app/models/coordinates.rb`): holds X/Y, validates
@@ -55,7 +67,5 @@ curl http://localhost:3000/health
 
 ## Next milestones
 
-- **Milestone 3** – Remote CSV source, controller/service/source wiring,
-  JSON:API responses, request validation, error handling.
 - **Milestone 4** – Edge-case tests, cleanup, documentation, end-to-end
   verification.
