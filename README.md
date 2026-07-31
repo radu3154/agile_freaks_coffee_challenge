@@ -8,6 +8,12 @@ This repository is being built in milestones (see `docs/`).
 
 ## Status
 
+**Milestone 4 – Hardening and finalization — complete**
+
+- End-to-end request specs for the edge cases: fewer than three shops, an empty
+  feed, and malformed rows that must not block the valid ones.
+- Usage documented below; production code reviewed and left unchanged.
+
 **Milestone 3 – Remote data source and API integration — complete**
 
 - `RemoteCsvCoffeeShopSource` (`app/services/remote_csv_coffee_shop_source.rb`):
@@ -65,7 +71,29 @@ curl http://localhost:3000/health
 # => {"status":"ok"}
 ```
 
-## Next milestones
+## Usage
 
-- **Milestone 4** – Edge-case tests, cleanup, documentation, end-to-end
-  verification.
+Request the three nearest coffee shops for a set of coordinates:
+
+```bash
+curl "http://localhost:3000/coffee_shops?x=47.6&y=-122.4"
+```
+
+The response is a JSON:API document with up to three resources, ordered nearest
+to farthest, each carrying the shop's `name`, `x`, `y`, and `distance` (rounded
+to four decimals):
+
+```json
+{
+  "data": [
+    {
+      "type": "coffee_shops",
+      "id": "Starbucks Seattle2",
+      "attributes": { "name": "Starbucks Seattle2", "x": 47.5869, "y": -122.3368, "distance": 0.0645 }
+    }
+  ]
+}
+```
+
+Invalid or missing coordinates return a `400`, and a remote-source failure a
+`502`, both as JSON:API `errors`.

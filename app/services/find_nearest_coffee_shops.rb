@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # Returns the three closest shops (or all, if fewer) to the coordinates, nearest
-# first. Shops come from an injected source; the remote source is a later milestone.
+# first. Shops come from an injected source (the remote CSV source).
 class FindNearestCoffeeShops
   def initialize(source:)
     @source = source

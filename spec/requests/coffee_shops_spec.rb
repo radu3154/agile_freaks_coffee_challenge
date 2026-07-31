@@ -74,5 +74,41 @@ RSpec.describe 'Coffee shops', type: :request do
         expect(error['detail']).to be_present
       end
     end
+
+    context 'when fewer than three shops are available' do
+      before { stub_request(:get, csv_url).to_return(status: 200, body: "A,1,0\nB,2,0\n") }
+
+      it 'returns all of them, nearest first' do
+        get '/coffee_shops', params: { x: 0, y: 0 }
+
+        expect(response).to have_http_status(:ok)
+        expect(JSON.parse(response.body)['data'].map { |r| r['id'] }).to eq(%w[A B])
+      end
+    end
+
+    context 'when the feed is empty' do
+      before { stub_request(:get, csv_url).to_return(status: 200, body: '') }
+
+      it 'returns an empty data array with 200' do
+        get '/coffee_shops', params: { x: 0, y: 0 }
+
+        expect(response).to have_http_status(:ok)
+        expect(JSON.parse(response.body)['data']).to eq([])
+      end
+    end
+
+    context 'when the feed contains malformed rows' do
+      let(:messy) { "Valid One,1,0\n,9,9\nBad Coords,x,y\nValid Two,2,0\n" }
+
+      before { stub_request(:get, csv_url).to_return(status: 200, body: messy) }
+
+      it 'returns only the valid shops' do
+        get '/coffee_shops', params: { x: 0, y: 0 }
+
+        expect(response).to have_http_status(:ok)
+        expect(JSON.parse(response.body)['data'].map { |r| r['id'] })
+          .to eq(['Valid One', 'Valid Two'])
+      end
+    end
   end
 end
