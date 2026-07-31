@@ -32,6 +32,8 @@ RSpec.describe 'Coffee shops', type: :request do
         expect(first['type']).to eq('coffee_shops')
         expect(first['attributes']).to include(
           'name' => 'Starbucks Seattle2',
+          'x' => 47.5869,
+          'y' => -122.3368,
           'distance' => 0.0645
         )
       end
